@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Drone YOLOv8 Control Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+
+  <body data-theme="dark">
+    <div class="layout">
+      <header class="header">
+        <div class="header-left">
+          <h1>Drone YOLOv8 Control Center</h1>
+          <p>Real-time multi-model detection dashboard with forensic scoring and live theming.</p>
+        </div>
+
+        <div class="header-right">
+          <div class="badge">
+            Device: <span id="device-value">{{ device }}</span>
+          </div>
+          <div class="badge small mono">
+            Current model: <span id="current-model-label">{{ model_path }}</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- VIDEO PANEL -->
+        <section class="card video-card">
+          <h2>Live Stream</h2>
+
+          <!-- RISK BANNER (NEW) -->
+          <div id="risk-banner" class="risk-banner risk-low">
+            <span id="risk-text">NO RISK</span> — <span id="risk-score">0</span>
+          </div>
+
+          <div class="video-wrapper glass">
+            <img
+              id="video-stream"
+              src="{{ url_for('video_feed') }}"
+              alt="Live video feed"
+            />
+          </div>
+        </section>
+
+        <!-- CONTROLS + THEME -->
+        <section class="card controls-card glass">
+          <h2>Controls</h2>
+
+          <div class="control-group">
+            <label for="model-select">Model</label>
+            <select id="model-select"></select>
+          </div>
+
+          <div class="control-group">
+            <label for="imgsz-select">Resolution</label>
+            <select id="imgsz-select">
+              <option value="320">320 × 320</option>
+              <option value="480">480 × 480</option>
+              <option value="640" selected>640 × 640</option>
+              <option value="960">960 × 960</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="encoder-select">Encoder</label>
+            <select id="encoder-select">
+              <option value="cpu" selected>CPU (OpenCV)</option>
+              <option value="gpu">GPU preferred</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="conf-slider">Confidence Threshold</label>
+            <input
+              type="range"
+              id="conf-slider"
+              min="0.1"
+              max="0.9"
+              step="0.05"
+              value="{{ default_conf }}"
+            />
+            <span class="slider-value" id="conf-value">{{ default_conf }}</span>
+          </div>
+
+          <div class="control-group">
+            <label for="iou-slider">IoU Threshold</label>
+            <input
+              type="range"
+              id="iou-slider"
+              min="0.1"
+              max="0.9"
+              step="0.05"
+              value="{{ default_iou }}"
+            />
+            <span class="slider-value" id="iou-value">{{ default_iou }}</span>
+          </div>
+
+          <div class="big-fps">
+            <span id="fps-label">--</span> FPS
+          </div>
+
+          <h3 class="theme-title">Theme</h3>
+          <div id="theme-carousel" class="theme-carousel">
+            <button id="theme-prev" class="carousel-btn">‹</button>
+            <div class="theme-cards"></div>
+            <button id="theme-next" class="carousel-btn">›</button>
+          </div>
+        </section>
+
+        <!-- STATS PANEL -->
+        <section class="card stats-card glass">
+          <h2>Status</h2>
+          <ul class="stats-list">
+            <li>
+              <span class="label">Device:</span>
+              <span class="value" id="device-value-dup">{{ device }}</span>
+            </li>
+            <li>
+              <span class="label">Current Model:</span>
+              <span class="value mono small" id="current-model-label-dup">
+                {{ model_path }}
+              </span>
+            </li>
+            <li>
+              <span class="label">Video Source:</span>
+              <span class="value mono small">{{ video_source }}</span>
+            </li>
+            <li>
+              <span class="label">Current FPS:</span>
+              <span class="value" id="stats-fps">--</span>
+            </li>
+            <li>
+              <span class="label">Risk Level:</span>
+              <span class="value" id="stats-risk">LOW</span>
+            </li>
+            <li>
+              <span class="label">Risk Score:</span>
+              <span class="value" id="stats-score">0</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+  </body>
+</html>
