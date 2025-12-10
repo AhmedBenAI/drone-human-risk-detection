@@ -1,6 +1,8 @@
-# 🛩️ Drone Human Detection With YOLOv8 — Training + Real-Time Risk-Aware Dashboard
+# 🛩️ Drone-Based Human Localization & Crime Risk Detection (YOLOv8)
 
-This repository contains the full end-to-end pipeline for training a YOLOv8 model for **drone-based human state analysis** and deploying it into a **real-time operational dashboard** with:
+This repository implements a full end-to-end computer vision pipeline for analyzing **aerial drone footage** to support **human localization and potential crime scene detection**.
+
+The system is designed to operate on footage captured from a **flying drone**, combining object detection and visual risk cues to identify high-risk situations in real time.
 
 - Live video streaming (Webcam, RTMP, video files)  
 - Multi-model switching  
